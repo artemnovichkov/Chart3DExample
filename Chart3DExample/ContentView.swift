@@ -38,7 +38,7 @@ struct ContentView: View {
         .chartYAxisLabel(yLabel)
         .chartZAxisLabel(zLabel)
         .chart3DCameraProjection(.perspective)
-        .chart3DPose(.front)
+        .chart3DPose($pose)
         .onAppear {
             irisData = parseIrisData()
         }
