@@ -16,9 +16,6 @@ struct ContentView: View {
     @State private var pose = Chart3DPose(azimuth: .degrees(0), inclination: .degrees(20))
     @State private var azimuthAngle: Angle2D = .degrees(0)
     private let timer = Timer.publish(every: 0.03, on: .main, in: .common).autoconnect()
-    private let xLabel = "Petal Length (cm)"
-    private let yLabel = "Petal Width (cm)"
-    private let zLabel = "Sepal Length (cm)"
 
     var body: some View {
         Chart3D(irisData) { iris in
@@ -34,9 +31,9 @@ struct ContentView: View {
         .chartXScale(domain: 1...8, range: -1.5...1.5)
         .chartYScale(domain: 0...3, range: -0.5...0.5)
         .chartZScale(domain: 4...8, range: -0.5...0.5)
-        .chartXAxisLabel(xLabel)
-        .chartYAxisLabel(yLabel)
-        .chartZAxisLabel(zLabel)
+        .chartXAxisLabel("Petal Length (cm)")
+        .chartYAxisLabel("Petal Width (cm)")
+        .chartZAxisLabel("Sepal Length (cm)")
         .chart3DCameraProjection(.perspective)
         .chart3DPose($pose)
         .onAppear {
